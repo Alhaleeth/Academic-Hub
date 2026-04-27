@@ -1,0 +1,120 @@
+@page
+@model CollegeManagementSystem.Pages.StudentDashboard.TimetableModel
+@{
+    ViewData["Title"] = "Class Timetable";
+}
+
+<div class="container-fluid px-4 py-4 d-flex flex-column" style="height: calc(100vh - 65px); overflow: hidden;">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-shrink-0">
+        <div>
+            <h2 class="fw-bold text-primary mb-1">Class Timetable</h2>
+            <p class="text-muted">Schedule for @Model.Student.Department.Name - Semester @Model.Student.CurrentSemester</p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-primary px-3 py-2 rounded-pill shadow-sm">
+                Session @DateTime.Today.Year - @(DateTime.Today.Year + 1)
+            </span>
+        </div>
+    </div>
+
+    @if (!Model.MyTimetable.Any())
+    {
+        <div class="card border-0 shadow-sm rounded-4 py-5 text-center">
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fas fa-calendar-times fa-4x text-muted opacity-25"></i>
+                </div>
+                <h5 class="fw-bold">Timetable Not Published</h5>
+                <p class="text-muted">The schedule for your department and semester has not been updated yet.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-row flex-nowrap overflow-x-auto pb-4 gap-4 flex-grow-1" style="-webkit-overflow-scrolling: touch;">
+            @foreach (var day in Model.MyTimetable)
+            {
+                <div class="flex-shrink-0" style="width: 350px;">
+                    <div class="card border-0 shadow-sm rounded-4 transition-all hover-translate-y">
+                        <div class="card-header bg-primary text-white py-3 border-0">
+                            <h5 class="m-0 text-center fw-bold">@day.Key</h5>
+                        </div>
+                        <div class="card-body p-0 timetable-scroll" style="max-height: 400px; overflow-y: auto;">
+                            <div class="list-group list-group-flush">
+                                @foreach (var slot in day.Value)
+                                {
+                                    <div class="list-group-item p-4 border-0 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="badge bg-light text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold">
+                                                <i class="far fa-clock me-1 text-primary"></i> 
+                                                @DateTime.Today.Add(slot.StartTime).ToString("hh:mm tt") - @DateTime.Today.Add(slot.EndTime).ToString("hh:mm tt")
+                                            </span>
+                                            <span class="text-muted small fw-bold"><i class="fas fa-door-open me-1 text-info"></i> @slot.RoomNo</span>
+                                        </div>
+                                        
+                                        <h5 class="fw-bold mb-1 text-dark">@slot.Course.Name</h5>
+                                        <div class="mb-3">
+                                            <span class="text-muted small"><i class="fas fa-book-open me-1 opacity-75"></i> @slot.Course.Code</span>
+                                        </div>
+
+                                        <div class="d-flex align-items-center p-2 bg-light rounded-3">
+                                            <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                                <i class="fas fa-user-tie small"></i>
+                                            </div>
+                                            <div class="small fw-semibold text-secondary">
+                                                @slot.Staff.FullName
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .hover-translate-y:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+    }
+    
+    /* Custom Scrollbar for inner cards */
+    .timetable-scroll::-webkit-scrollbar {
+        width: 6px;
+    }
+    .timetable-scroll::-webkit-scrollbar-track {
+        background: #f1f1f1; 
+    }
+    .timetable-scroll::-webkit-scrollbar-thumb {
+        background: #c1c1c1; 
+        border-radius: 4px;
+    }
+    .timetable-scroll::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8; 
+    }
+    
+    /* Custom Scrollbar for horizontal row */
+    .overflow-x-auto::-webkit-scrollbar {
+        height: 8px;
+    }
+    .overflow-x-auto::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+    .overflow-x-auto::-webkit-scrollbar-thumb {
+        background: #b0b0b0;
+        border-radius: 4px;
+    }
+    .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+        background: #909090;
+    }
+    .transition-all {
+        transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+    }
+    .bg-primary-subtle { background-color: rgba(13, 110, 253, 0.05); }
+    .avatar-sm { font-size: 0.8rem; }
+</style>

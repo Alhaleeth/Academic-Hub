@@ -1,0 +1,456 @@
+@page
+@model CollegeManagementSystem.Pages.StudentDashboard.IndexModel
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<style>
+    /* Admin specific layout spacing and sidebar */
+    .dashboard-wrapper {
+        display: flex;
+        min-height: calc(100vh - 100px);
+        margin: -1.5rem;
+        background: var(--bg-dark-navy);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    /* Modern Gradient Sidebar */
+    .admin-sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
+        padding: 2.5rem 1.5rem;
+        border-right: 1px solid rgba(255,255,255,0.05);
+        color: white;
+        box-shadow: 10px 0 30px -10px rgba(0,0,0,0.5);
+        z-index: 10;
+    }
+
+    .admin-content {
+        flex: 1;
+        padding: 2.5rem;
+        background-color: #0f172a; /* Darker navy for content area */
+        overflow-y: auto;
+    }
+
+    /* Typography */
+    .admin-header h1 {
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #f8fafc;
+        margin-bottom: 0.5rem;
+        font-size: 2.25rem;
+    }
+    
+    .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin-bottom: 2.5rem;
+    }
+    .breadcrumb-item.active {
+        color: #94a3b8;
+    }
+
+    /* Modern Cards */
+    .admin-card {
+        background: rgba(30, 41, 59, 0.4); /* Glassmorphism base */
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08); /* Soft border */
+        border-radius: 20px; /* 20px border radius as requested */
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        position: relative;
+    }
+
+    .admin-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .card-body-custom {
+        padding: 1.5rem 2rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 1;
+    }
+
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.9;
+        transition: transform 0.3s ease;
+    }
+
+    .admin-card:hover .card-icon {
+        transform: scale(1.1);
+    }
+
+    .card-title-custom {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0;
+        color: #ffffff;
+        letter-spacing: 0.2px;
+    }
+
+    .card-subtitle-custom {
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        opacity: 0.7;
+        font-weight: 300;
+    }
+
+    .admin-card-footer {
+        padding: 1.25rem 2rem;
+        background: rgba(15, 23, 42, 0.6);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .admin-card-footer a {
+        color: #cbd5e1;
+        font-weight: 500;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+    }
+    
+    .admin-card-footer a:hover {
+        color: #ffffff;
+    }
+
+    /* Color Gradients for card accents (premium SaaS look) */
+    .accent-parents { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(79, 70, 229, 0.05)); }
+    .icon-parents { color: #818cf8; }
+
+    .accent-students { background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(2, 132, 199, 0.05)); }
+    .icon-students { color: #38bdf8; }
+
+    .accent-staff { background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(5, 150, 105, 0.05)); }
+    .icon-staff { color: #34d399; }
+
+    .accent-departments { background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(124, 58, 237, 0.05)); }
+    .icon-departments { color: #a78bfa; }
+
+    .accent-courses { background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(217, 119, 6, 0.05)); }
+    .icon-courses { color: #fbbf24; }
+
+    .accent-allocations { background: linear-gradient(135deg, rgba(45, 212, 191, 0.1), rgba(13, 148, 136, 0.05)); }
+    .icon-allocations { color: #2dd4bf; }
+
+    .accent-enrollments { background: linear-gradient(135deg, rgba(244, 114, 182, 0.1), rgba(219, 39, 119, 0.05)); }
+    .icon-enrollments { color: #f472b6; }
+
+    .accent-notice { background: linear-gradient(135deg, rgba(248, 113, 113, 0.1), rgba(220, 38, 38, 0.05)); }
+    .icon-notice { color: #f87171; }
+
+    .accent-library { background: linear-gradient(135deg, rgba(156, 163, 175, 0.1), rgba(75, 85, 99, 0.05)); }
+    .icon-library { color: #9ca3af; }
+
+    .accent-reports { background: linear-gradient(135deg, rgba(148, 163, 184, 0.1), rgba(71, 85, 105, 0.05)); }
+    .icon-reports { color: #94a3b8; }
+
+    .accent-timetable { background: linear-gradient(135deg, rgba(94, 234, 212, 0.1), rgba(20, 184, 166, 0.05)); }
+    .icon-timetable { color: #5eead4; }
+
+    /* Key Metrics Summary Cards */
+    .summary-card {
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        padding: 1.5rem;
+    }
+    
+    .summary-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 4px;
+        z-index: 2;
+    }
+    
+    .border-top-students::before { background: linear-gradient(90deg, #38bdf8, #0284c7); }
+    .border-top-staff::before { background: linear-gradient(90deg, #fbbf24, #d97706); }
+    .border-top-fee::before { background: linear-gradient(90deg, #34d399, #059669); }
+    .border-top-docs::before { background: linear-gradient(90deg, #f87171, #dc2626); }
+
+    .summary-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.25rem;
+        line-height: 1;
+        letter-spacing: -1px;
+    }
+
+    .summary-label {
+        font-size: 0.875rem;
+        color: #94a3b8;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .summary-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* Global layout spacing */
+    .row {
+        margin-left: -12px;
+        margin-right: -12px;
+    }
+    
+    .row > [class*="col-"] {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+</style>
+
+<div class="dashboard-wrapper shadow-lg">
+    <!-- Modern Gradient Sidebar (Visual UI Enhancement) -->
+    <div class="admin-sidebar d-none d-lg-flex flex-column">
+        <div class="d-flex align-items-center mb-5">
+            <div class="bg-indigo-500 rounded-3 p-2 me-3 shadow" style="background: #6366f1;">
+                <i class="fas fa-layer-group text-white fs-4"></i>
+            </div>
+            <h4 class="mb-0 text-white fw-bold">JMC Student</h4>
+        </div>
+        
+        <div class="nav flex-column gap-2 flex-grow-1">
+            <div class="text-uppercase text-white-50 small fw-bold mb-3 mt-2 ps-2" style="letter-spacing: 1px;">Menu</div>
+            
+            <a href="#" class="nav-link text-white rounded-3 px-3 py-3 d-flex align-items-center mb-2" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                <i class="fas fa-home me-3" style="color: #38bdf8; width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Dashboard</span>
+            </a>
+            
+            <a href="/StudentDashboard/Attendance/Index" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-chart-pie me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Attendance</span>
+            </a>
+            
+            <a href="/StudentDashboard/Results/Index" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-award me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Results</span>
+            </a>
+            
+            <a href="/StudentDashboard/Fees/Index" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-receipt me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Fees</span>
+            </a>
+
+            <a asp-page="/StudentDashboard/Assignments/Index" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-tasks me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Assignments</span>
+            </a>
+
+            <a asp-page="/StudentDashboard/Timetable" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-calendar-alt me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Timetable</span>
+            </a>
+
+            <a asp-page="/StudentDashboard/Library/Index" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-book-reader me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Library</span>
+            </a>
+
+            <a asp-page="/StudentDashboard/Notices" class="nav-link text-white-50 rounded-3 px-3 py-3 d-flex align-items-center mb-2 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)'; this.style.color='#fff';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                <i class="fas fa-bullhorn me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                <span class="fw-medium">Announcements</span>
+            </a>
+        </div>
+        
+        <div class="mt-auto pt-4 border-top border-white border-opacity-10">
+            <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="mb-3 w-100">
+                <button type="submit" class="nav-link text-white-50 rounded-3 px-3 py-2 w-100 text-start bg-transparent border-0 d-flex align-items-center transition" onmouseover="this.style.background='rgba(239, 68, 68, 0.1)'; this.style.color='#ef4444';" onmouseout="this.style.background='transparent'; this.style.color=''">
+                    <i class="fas fa-sign-out-alt me-3 opacity-75" style="width: 20px; text-align: center;"></i> 
+                    <span class="fw-medium">Log out</span>
+                </button>
+            </form>
+            <div class="d-flex align-items-center">
+                <a asp-page="/StudentDashboard/Profile/Index" class="d-flex align-items-center text-decoration-none w-100 p-2 rounded-3 transition" onmouseover="this.style.background='rgba(255,255,255,0.05)';" onmouseout="this.style.background='transparent';">
+                    @if(!string.IsNullOrEmpty(Model.Student?.ProfilePhotoPath))
+                    {
+                        <img src="@Model.Student.ProfilePhotoPath" alt="Student" width="40" height="40" class="rounded-circle me-3 shadow-sm border border-white border-opacity-25" style="object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <img src="https://ui-avatars.com/api/?name=@(Model.Student?.FirstName?.Replace(" ", "+"))+@(Model.Student?.LastName?.Replace(" ", "+"))&background=38bdf8&color=fff&rounded=true" alt="Student" width="40" height="40" class="rounded-circle me-3 shadow-sm border border-white border-opacity-25" />
+                    }
+                    <div>
+                        <div class="text-white fw-medium text-truncate" style="max-width: 150px;">@(Model.Student?.FirstName ?? "Student") @(Model.Student?.LastName ?? "")</div>
+                        <div class="text-white-50 small">ID: @(Model.Student?.AdmissionNumber ?? "")</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Flow -->
+    <div class="admin-content">
+        <div class="admin-header d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1>Student Dashboard</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#" class="text-decoration-none" style="color: #38bdf8;">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Overview</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="d-none d-md-block text-end">
+                <div class="text-white-50 small mb-1">Sem: @Model.Student?.CurrentSemester | @DateTime.Now.ToString("dddd, MMM dd yyyy")</div>
+                <div class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 p-2 px-3 rounded-pill">
+                    <i class="fas fa-circle-notch fa-spin me-2" style="font-size: 10px;"></i> System Optimal
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- Attendance Overview -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-allocations">
+                    <div class="card-body-custom">
+                        <i class="fas fa-chart-pie card-icon icon-allocations"></i>
+                        <h3 class="card-title-custom">Attendance</h3>
+                        <div class="card-subtitle-custom">View my attendance records</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Attendance/Index">View Attendance</a>
+                        <i class="fas fa-arrow-right icon-allocations"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-courses">
+                    <div class="card-body-custom">
+                        <i class="fas fa-book-open card-icon icon-courses"></i>
+                        <h3 class="card-title-custom">Subjects</h3>
+                        <div class="card-subtitle-custom">My enrolled courses</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Subjects">View Subjects</a>
+                        <i class="fas fa-arrow-right icon-courses"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Results -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-students">
+                    <div class="card-body-custom">
+                        <i class="fas fa-award card-icon icon-students"></i>
+                        <h3 class="card-title-custom">Exam Results</h3>
+                        <div class="card-subtitle-custom">Term grades and GPA</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Results/Index">View Results</a>
+                        <i class="fas fa-arrow-right icon-students"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignments -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-staff">
+                    <div class="card-body-custom">
+                        <i class="fas fa-tasks card-icon icon-staff"></i>
+                        <h3 class="card-title-custom">Assignments</h3>
+                        <div class="card-subtitle-custom">Pending & completed work</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Assignments/Index">View Assignments</a>
+                        <i class="fas fa-arrow-right icon-staff"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fee Status -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-departments">
+                    <div class="card-body-custom">
+                        <i class="fas fa-receipt card-icon icon-departments"></i>
+                        <h3 class="card-title-custom">Fee Status</h3>
+                        <div class="card-subtitle-custom">Invoices and payments</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Fees/Index">View Fees</a>
+                        <i class="fas fa-arrow-right icon-departments"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timetable -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-timetable">
+                    <div class="card-body-custom">
+                        <i class="fas fa-calendar-alt card-icon icon-timetable"></i>
+                        <h3 class="card-title-custom">Timetable</h3>
+                        <div class="card-subtitle-custom">Weekly schedule for @DateTime.Today.DayOfWeek</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Timetable">View Timetable</a>
+                        <i class="fas fa-arrow-right icon-timetable"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Announcements -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-notice">
+                    <div class="card-body-custom">
+                        <i class="fas fa-bullhorn card-icon icon-notice"></i>
+                        <h3 class="card-title-custom">Announcements</h3>
+                        <div class="card-subtitle-custom">
+                            @if (Model.RoleNotices.Any()) {
+                                <span class="text-info fw-medium">@Model.RoleNotices.Count active notices</span>
+                            } else {
+                                <span>College news & updates</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Notices">View Announcements</a>
+                        <i class="fas fa-arrow-right icon-notice"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library -->
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <div class="admin-card accent-library">
+                    <div class="card-body-custom">
+                        <i class="fas fa-book-reader card-icon icon-library"></i>
+                        <h3 class="card-title-custom">Library</h3>
+                        <div class="card-subtitle-custom">My borrowed books</div>
+                    </div>
+                    <div class="admin-card-footer">
+                        <a class="stretched-link" asp-page="/StudentDashboard/Library/Index">View Library</a>
+                        <i class="fas fa-arrow-right icon-library"></i>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>

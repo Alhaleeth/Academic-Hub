@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json.schemastore.org/sarif-1.0.0",
+  "version": "1.0.0",
+  "runs": [
+    {
+      "tool": {
+        "name": "Microsoft (R) Visual C# Compiler",
+        "version": "4.14.0.0",
+        "fileVersion": "4.14.0-3.25465.8 (b0a9adbf)",
+        "semanticVersion": "4.14.0",
+        "language": "en-GB"
+      },
+      "results": [
+        {
+          "ruleId": "CS0118",
+          "level": "error",
+          "message": "'Student' is a namespace but is used like a type",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///E:/College_mange_sys/CollegeManagementSystem/Pages/Admin/Students/Create.cshtml.cs",
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 16,
+                  "endLine": 32,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS0118",
+          "level": "error",
+          "message": "'Student' is a namespace but is used like a type",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///E:/College_mange_sys/CollegeManagementSystem/Pages/Admin/Students/Delete.cshtml.cs",
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 16,
+                  "endLine": 25,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS0118",
+          "level": "error",
+          "message": "'Student' is a namespace but is used like a type",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///E:/College_mange_sys/CollegeManagementSystem/Pages/Admin/Students/Details.cshtml.cs",
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 16,
+                  "endLine": 21,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS0118",
+          "level": "error",
+          "message": "'Student' is a namespace but is used like a type",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///E:/College_mange_sys/CollegeManagementSystem/Pages/Admin/Students/Edit.cshtml.cs",
+                "region": {
+                  "startLine": 24,
+                  "startColumn": 16,
+                  "endLine": 24,
+                  "endColumn": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "CS0118",
+          "level": "error",
+          "message": "'Student' is a namespace but is used like a type",
+          "locations": [
+            {
+              "resultFile": {
+                "uri": "file:///E:/College_mange_sys/CollegeManagementSystem/Pages/Admin/Students/Index.cshtml.cs",
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 22,
+                  "endLine": 21,
+                  "endColumn": 29
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "rules": {
+        "CS0118": {
+          "id": "CS0118",
+          "defaultLevel": "error",
+          "helpUri": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn&k=k(CS0118)",
+          "properties": {
+            "category": "Compiler",
+            "isEnabledByDefault": true,
+            "tags": [
+              "Compiler",
+              "Telemetry",
+              "NotConfigurable"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+@using Microsoft.AspNetCore.Identity
+@using CollegeManagementSystem.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-center">
+    <!-- Theme Toggle Button -->
+    <li class="nav-item me-3">
+        <button id="theme-toggle-btn" class="btn btn-sm btn-outline-light rounded-circle p-2 shadow-sm d-flex align-items-center justify-content-center transition-all" style="width:34px; height:34px;">
+            <i id="theme-toggle-icon" class="fas fa-sun"></i>
+        </button>
+    </li>
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    var role = user != null ? (await UserManager.GetRolesAsync(user)).FirstOrDefault() : "";
+
+    <li class="nav-item">
+        <a  class="nav-link text-light" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">Hello @(user?.FullName ?? User.Identity?.Name)! (@role)</a>
+    </li>
+    <li class="nav-item ms-2">
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" method="post">
+            <button type="submit" class="nav-link btn btn-link text-light d-flex align-items-center" title="Logout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Register">Register</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link text-light" asp-area="Identity" asp-page="/Account/Login">Login</a>
+    </li>
+}
+</ul>
